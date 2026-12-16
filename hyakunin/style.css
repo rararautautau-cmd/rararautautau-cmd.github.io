@@ -1,0 +1,271 @@
+/* 百人一首（札あそびで覚える百人一首）— プライバシー/サポート 共通スタイル
+   アプリのデザインシステムに合わせた和の意匠：和紙(生成り)・紅・金・市松・落款印。 */
+
+:root {
+  --beni: #8C2129;        /* 紅（アクセント） */
+  --beni-soft: #a63a42;
+  --koki: #61141C;        /* 濃紅（市松の相方） */
+  --sumi: #21212B;        /* 墨（本文） */
+  --kinari: #F6EEE3;      /* 生成り（札の表・白抜き文字） */
+  --washi: #F2E9DA;       /* 和紙の頁（背景） */
+  --washi-card: #FCF7EE;  /* 札面（カード） */
+  --kin: #C9A757;         /* 金（特別色） */
+  --kin-deep: #94701F;    /* 濃い金（明るい地の上の文字） */
+  --border: rgba(90, 72, 51, 0.20);
+  --muted: #6f6454;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--sumi);
+  background-color: var(--washi);
+  /* 七宝つなぎ風のごく薄い地紋 */
+  background-image:
+    radial-gradient(circle at 26px 0, transparent 24px, rgba(140,33,41,0.05) 25px, transparent 26px),
+    radial-gradient(circle at 0 26px, transparent 24px, rgba(140,33,41,0.05) 25px, transparent 26px);
+  background-size: 52px 52px;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  line-height: 1.85;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mincho {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+
+/* ===== ヘッダー（アイコン＋題字） ===== */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 40px 20px 34px;
+  margin-bottom: 26px;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(201,167,87,0.16), transparent 60%),
+    linear-gradient(180deg, var(--washi-card), #f7efe0);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 10px;
+  /* 市松（紅×濃紅）の帯 */
+  background-image: linear-gradient(45deg, var(--koki) 25%, transparent 25%, transparent 75%, var(--koki) 75%),
+                    linear-gradient(45deg, var(--koki) 25%, var(--beni) 25%, var(--beni) 75%, var(--koki) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  opacity: 0.9;
+}
+.hero::before { top: 0; }
+.hero::after { bottom: 0; }
+
+.app-icon {
+  width: 104px;
+  height: 104px;
+  border-radius: 23px;
+  box-shadow: 0 8px 22px rgba(33,33,43,0.22);
+  display: block;
+  margin: 6px auto 16px;
+}
+.hero .eyebrow {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin: 0 0 2px;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--sumi);
+  letter-spacing: 0.04em;
+}
+.hero .page-kind {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kinari);
+  background: var(--beni);
+  border-radius: 999px;
+  letter-spacing: 0.1em;
+}
+
+/* ===== カード（章） ===== */
+.card {
+  background: var(--washi-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 22px 8px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
+}
+
+/* 落款印風の見出し */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 4px 0 14px;
+  color: var(--sumi);
+}
+.seal {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kinari);
+  background: var(--beni);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(97,20,28,0.4);
+}
+
+h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 18px 0 4px;
+  color: var(--beni);
+}
+
+p { margin: 8px 0 14px; }
+ul, ol { margin: 8px 0 16px; padding-left: 1.3em; }
+li { margin: 5px 0; }
+
+a { color: var(--kin-deep); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--beni); }
+
+.lead { color: var(--muted); font-size: 15px; }
+
+/* 使い方リスト（番号つき・札風） */
+.steps { list-style: none; padding: 0; margin: 10px 0 4px; }
+.steps > li {
+  position: relative;
+  padding: 12px 14px 12px 52px;
+  margin: 10px 0;
+  background: var(--washi);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.steps > li .n {
+  position: absolute;
+  left: 12px; top: 13px;
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--kinari); background: var(--beni);
+  border-radius: 7px; font-weight: 700; font-size: 14px;
+}
+.steps .t { font-weight: 700; display: block; margin-bottom: 2px; }
+.steps .d { color: var(--muted); font-size: 14.5px; }
+
+/* 安心ポイント（チェック付き） */
+.points { list-style: none; padding: 0; margin: 10px 0 6px; }
+.points li {
+  position: relative;
+  padding: 10px 14px 10px 46px;
+  margin: 9px 0;
+  background: var(--washi);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.points li::before {
+  content: "✓";
+  position: absolute; left: 12px; top: 11px;
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--beni); color: var(--kinari);
+  border-radius: 7px; font-size: 14px; font-weight: 800;
+}
+.points b { color: var(--beni); }
+
+/* 注記（ごく薄い金の囲み） */
+.note {
+  background: rgba(201,167,87,0.10);
+  border: 1px solid rgba(201,167,87,0.45);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 10px 0 6px;
+  font-size: 14.5px;
+}
+
+/* ゲーム見出し（小見出しの札） */
+.game {
+  background: var(--washi);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px 2px;
+  margin: 12px 0;
+}
+.game h3 { margin-top: 2px; }
+
+/* 価格・一覧の小テーブル風 */
+.price { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+.price th, .price td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 15px; }
+.price th { color: var(--muted); font-weight: 600; }
+.price td.yen { text-align: right; font-weight: 700; color: var(--beni); white-space: nowrap; }
+
+/* Q&A */
+.qa { margin: 6px 0 14px; }
+.qa .q {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-weight: 700; margin: 16px 0 4px;
+}
+.qa .q .badge {
+  flex: 0 0 auto; width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--kinari); background: var(--beni); border-radius: 6px;
+  font-size: 13px; font-weight: 800;
+}
+.qa .a {
+  display: flex; gap: 10px; align-items: flex-start;
+  color: var(--sumi); margin: 0 0 6px;
+}
+.qa .a .badge {
+  flex: 0 0 auto; width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--kin-deep); background: rgba(201,167,87,0.18);
+  border: 1px solid rgba(201,167,87,0.5);
+  border-radius: 6px; font-size: 13px; font-weight: 800;
+}
+.qa .a p { margin: 0; }
+
+/* フッター */
+.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 26px;
+}
+.foot .links { margin: 10px 0; }
+.foot .links a { margin: 0 10px; }
+.foot .studio { font-weight: 700; color: var(--sumi); }
+.foot .mail { font-size: 15px; }
+
+.updated { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 27px; }
+  .wrap { padding: 16px 13px 48px; }
+  .card { padding: 18px 16px 6px; }
+}
